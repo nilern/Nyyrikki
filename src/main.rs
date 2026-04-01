@@ -2,7 +2,11 @@
 
 use eframe::egui;
 
-fn main() -> eframe::Result {
+mod model;
+
+use model::{PitchClass, PitchClassSet};
+
+fn main() {
     env_logger::init(); // Log to stderr (if you run with `RUST_LOG=debug`).
 
     let options = eframe::NativeOptions {
@@ -10,5 +14,10 @@ fn main() -> eframe::Result {
         ..Default::default()
     };
 
-    eframe::run_ui_native("Nyyrikki", options, move |_ui, _frame| {})
+    let pcs = PitchClassSet::new();
+    let pc = PitchClass::try_from(5).unwrap();
+
+    eframe::run_ui_native("Nyyrikki", options, move |ui, _frame| {
+        ui.label(format!("{:?} in {:?}? {}", pc, pcs, pcs.contains(pc)));
+    }).unwrap();
 }
